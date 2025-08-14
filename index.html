@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ransomware by Zann Official</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Bebas Neue', sans-serif;
+      background: radial-gradient(circle, #8b0000, #000000);
+      color: red;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 8vw, 5rem);
+      text-shadow: 0 0 20px red, 0 0 40px darkred;
+      animation: pulse 1.5s infinite;
+      letter-spacing: 2px;
+    }
+
+    h2 {
+      font-size: clamp(1rem, 3vw, 2rem);
+      max-width: 800px;
+      margin: 1rem auto;
+      text-shadow: 0 0 10px red;
+    }
+
+    .warning {
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      margin-top: 1rem;
+      color: white;
+      text-shadow: 2px 2px 4px black;
+    }
+
+    .countdown {
+      font-size: clamp(2rem, 6vw, 4rem);
+      margin: 1rem 0;
+      color: white;
+      text-shadow: 3px 3px 6px black;
+    }
+
+    .input-container {
+      background: rgba(0, 0, 0, 0.8);
+      border: 2px solid red;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 0 20px red;
+      max-width: 90%;
+      width: 320px;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 0.5rem;
+      font-size: 1.2rem;
+      background: black;
+      color: red;
+      border: 2px solid red;
+      outline: none;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.7rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      background: red;
+      color: black;
+      border: none;
+      cursor: pointer;
+      margin-bottom: 0.8rem;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    button:hover {
+      background: darkred;
+      color: white;
+    }
+
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      padding: 1.5rem 2rem;
+      border-radius: 8px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+      text-shadow: 0 0 10px black;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 999;
+      animation: popup 0.5s ease forwards;
+    }
+
+    .popup.success {
+      color: lime;
+      text-shadow: 0 0 10px lime;
+    }
+
+    .popup.error {
+      color: red;
+      text-shadow: 0 0 10px red;
+    }
+
+    .popup.info {
+      color: yellow;
+      text-shadow: 0 0 10px yellow;
+    }
+
+    @keyframes popup {
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        text-shadow: 0 0 20px red, 0 0 40px darkred;
+      }
+      50% {
+        text-shadow: 0 0 30px #ff0000, 0 0 60px red;
+      }
+    }
+
+    .watermark {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.8rem;
+      color: rgba(255, 0, 0, 0.3);
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <h1>RANSOMWARE BY ZANN OFFICIAL</h1>
+  <h2>HANDPHONE ANDA TELAH DIKUNCI, SILAKAN MEMBAYAR TEBUSAN DAN DAPATKAN KODE UNTUK MEMBUKA HP ANDA</h2>
+  <div class="warning">DATA ANDA AKAN TERHAPUS PERMANEN DALAM:</div>
+  <div class="countdown" id="countdown">23:59:59</div>
+
+  <div class="input-container">
+    <input type="password" id="codeInput" placeholder="Enter Code" />
+    <button onclick="checkCode()">Unlock</button>
+    <button onclick="showPayment()">Nomor Pembayaran</button>
+  </div>
+
+  <div class="watermark">Zann Official</div>
+
+  <script>
+    // Countdown Timer
+    let hours = 23;
+    let minutes = 59;
+    let seconds = 59;
+
+    function updateCountdown() {
+      const countdown = document.getElementById('countdown');
+      countdown.textContent = 
+        String(hours).padStart(2, '0') + ':' + 
+        String(minutes).padStart(2, '0') + ':' + 
+        String(seconds).padStart(2, '0');
+
+      if (hours === 0 && minutes === 0 && seconds === 0) {
+        clearInterval(timer);
+        return;
+      }
+
+      if (seconds > 0) {
+        seconds--;
+      } else {
+        seconds = 59;
+        if (minutes > 0) {
+          minutes--;
+        } else {
+          minutes = 59;
+          if (hours > 0) {
+            hours--;
+          }
+        }
+      }
+    }
+
+    const timer = setInterval(updateCountdown, 1000);
+
+    // Popup
+    function showPopup(message, type = 'info') {
+      const popup = document.createElement('div');
+      popup.className = `popup ${type}`;
+      popup.textContent = message;
+      document.body.appendChild(popup);
+
+      setTimeout(() => {
+        popup.style.opacity = '0';
+        popup.style.transform = 'translate(-50%, -50%) scale(0)';
+      }, 2500);
+
+      setTimeout(() => {
+        popup.remove();
+      }, 3000);
+    }
+
+    function checkCode() {
+      const input = document.getElementById('codeInput').value.trim();
+      if (input === '666') {
+        showPopup('ACCESS GRANTED', 'success');
+      } else {
+        showPopup('ACCESS DENIED', 'error');
+      }
+    }
+
+    function showPayment() {
+      showPopup('Pembayaran via: 0812-XXXX-XXXX', 'info');
+    }
+  </script>
+</body>
+</html>
